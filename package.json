@@ -1,0 +1,25 @@
+{
+  "name": "timeback-clone",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minutely: an educational clone of Timeback, meeting-time analytics, true meeting cost and focus-time audit for teams",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test": "npm test -w server",
+    "lint": "npm run typecheck -w server && npm run typecheck -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "license": "MIT"
+}
